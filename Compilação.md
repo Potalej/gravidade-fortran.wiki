@@ -4,7 +4,7 @@ O Fortran é uma linguagem compilada. Isso significa que ao contrário de lingua
 
 Compilar Fortran é uma tarefa bastante simples em ambientes Linux, então se estiver em Windows é recomendável utilizar um Docker (mais informações abaixo) ou o [WSL](https://learn.microsoft.com/pt-br/windows/wsl/install). Dado isso, as instruções de instalação são dadas para Linux, mas é possível rodar, com um pouco mais de trabalho, as mesmas coisas no Windows.
 
-## Requisitos 📥
+## 📥 Requisitos 
 
 Gosto particularmente do CMake com o Ninja para a compilação. Para utilizá-los é necessário ter instalado:
 * CMake;
@@ -23,7 +23,7 @@ apt-get update
 apt-get install -y libopenblas-dev
 ```
 
-## Compilando com CMake ⚙️
+## ⚙️ Compilando com CMake 
 Para compilar com o CMake e o Ninja, bastará rodar na pasta raiz:
 ``` 
 cmake -B build -G Ninja
@@ -32,7 +32,7 @@ ninja -C build
 A compilação será feita no diretório `build` e o executável `gravidade` estará neste diretório.
 
 
-## Docker 🐋
+## 🐋 Docker 
 Uma alternativa para não precisar instalar tudo localmente, especialmente se não estiver em um ambiente Linux a priori, é utilizar docas.
 
 Para instalar o Docker, basta acessar o site https://docs.docker.com/ e procurar pela sua versão de sistema operacional:
@@ -63,7 +63,7 @@ cmake -B build -G Ninja
 ninja -C build
 ```
 
-## Helpers 🚑
+## 🚑 Helpers 
 Como são muitos comandos repetitivos, estão disponibilizados alguns poucos helpers para ajudar na compilação e execução. Por exemplo, para compilar, utilize:
 ```
 sh helpers/build.sh
