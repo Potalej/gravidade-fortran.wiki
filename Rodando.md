@@ -96,5 +96,5 @@ Uma forma rápida de visualizar como evoluiu um sistema de N-corpos é observand
 Assim, com um conjunto de dados em mãos, é possível exibir as trajetórias. Há um exemplo no diretório "presets/data" com os valores da simulação de lemniscata do exemplo anterior. Para exibir suas trajetórias, use:
 
 ```shell
-./gravidade -e presets/data/lemniscata.txt
+./gravidade -e presets/data/lemniscata.csv
 ```
