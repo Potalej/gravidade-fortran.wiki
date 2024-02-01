@@ -2,7 +2,6 @@
 
 Depois de compilado o programa, as simulações podem ser rodadas de duas formas: com a geração de valores iniciais aleatórios a partir de presets ou com a utilização de valores iniciais dados. Ainda, é possível visualizar as trajetórias das simulações.
 
-
 ## Gerando valores iniciais condicionados com presets
 
 Os arquivos de presets são configurações dadas para os problemas de N-corpos. É possível definir alguns valores, como as integrais primeiras, para gerar problemas condicionados a tais valores.
