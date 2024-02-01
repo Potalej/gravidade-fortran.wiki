@@ -25,7 +25,7 @@ apt-get update
 apt-get install -y libopenblas-dev
 ```
 
-### :window: Windows
+### 🪟 Windows
 
 No Windows há algumas formas:
 
