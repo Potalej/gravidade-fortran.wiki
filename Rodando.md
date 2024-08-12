@@ -9,6 +9,8 @@ Os arquivos de presets são configurações dadas para os problemas de N-corpos.
 Um exemplo de preset para geração aleatória pode ser encontrado no diretório "presets/condicionar" em "exemplo.txt". Este exemplo contém o formato padrão que os presets para geração devem ter, inclusive com as linhas que são comentários (pode trocar o texto, mas não as apague nem adicione novas!):
 
 ```
+modo sorteio
+
 ! Integrais primeiras desejadas
 Etot 0.0
 Jtot 0.0,0.0,0.0
@@ -44,6 +46,15 @@ Para rodar este exemplo basta utilizar
 ```shell
 ./gravidade -s ./presets/condicionar/exemplo.txt
 ```
+
+Neste caso, serão gerados valores aleatórios que serão condicionados com base no valor definido para as integrais primeiras. Uma alternativa é utilizar o modo `sorteio_henon`, onde serão aplicadas as configurações de Henón. Os detalhes podem ser encontrados em (AARSETH, 2003, pp.110-112), mas basicamente é aplicado o seguinte algoritmo:
+
+1. As posições e velocidades são sorteadas;
+2. As massas são normalizadas;
+3. As energias cinética e potencial são calculadas;
+4. A energia de Virial `V` é definida como a energia potencial;
+5. As velocidades são multiplicadas por `sqrt(Q_vir |V|/T)`, onde `Q_vir` é a razão de virial;
+6. As posições e velocidades são adaptadas para `E=-0.25` usando `beta = (1-Q_vir) V / E_0`.
 
 
 ## Utilizando valores iniciais pré-definidos
