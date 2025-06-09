@@ -2,21 +2,24 @@
 
 O Fortran é uma linguagem compilada. Isso significa que ao contrário de linguagens interpretadas como Python, para as quais basta instalar o interpretador e rodar o código, é necessário utilizar um programa externo que compile o código de Fortran para gerar um executável.
 
-Compilar Fortran é uma tarefa bastante simples em ambientes Linux, então se estiver em Windows é recomendável utilizar um Docker (mais informações abaixo), o [WSL](https://learn.microsoft.com/pt-br/windows/wsl/install) ou então na marra. Dado isso, as instruções de instalação abaixo se dividem em Linux e Windows.
+Compilar Fortran é uma tarefa bastante simples em ambientes Linux, então se estiver em Windows é recomendável utilizar um Docker (mais informações abaixo) para testes simples, ou para coisas mais avançadas usar o [WSL](https://learn.microsoft.com/pt-br/windows/wsl/install) ou então fazer na marra mesmo. Dado isso, as instruções de instalação abaixo se dividem em Linux e Windows.
 
-Gosto particularmente do CMake com o Ninja para a compilação. Para utilizá-los é necessário ter instalado:
-* CMake;
-* Ninja;
-* GFortran;
-* OpenBLAS;
-* Gnuplot.
+O necessário para compilar é ter o CMake e algum gerador, como o Make ou o Ninja. No caso do Windows usando o MinGW, o Ninja é o mais fácil. No caso do Linux tanto faz.
 
-### 🐧Linux
+Recomendo utilizar como compilador o *gfortran*. Também é necessário ter a biblioteca OpenBLAS instalada.
+
+## 🐧Linux
 
 Para instalá-los, basta rodar em um terminal:
+
 ```
 apt-get update
 apt-get install -y cmake ninja-build gfortran gnuplot
+```
+
+ou se preferir o make, substitua o `ninja-build` por:
+```
+apt-get install -y make
 ```
 
 Além disso, o script utiliza a biblioteca [OpenBLAS](https://www.openblas.net/) para realizar alguns cálculos, então é necessário tê-la instalado também. Num ambiente Linux, basta rodar:
@@ -53,6 +56,12 @@ pacman -S mingw-w64-x86_64-ninja
 pacman -S mingw-w64-x86_64-gcc-fortran
 pacman -S mingw-w64-x86_64-openblas
 pacman -S mingw-w64-x86_64-gnuplot
+```
+
+ou se preferir o make:
+
+```shell
+pacman -S make
 ```
 
 ## 🐋 Docker 

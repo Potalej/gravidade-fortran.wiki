@@ -1,4 +1,5 @@
 # ⚙️ Compilando com CMake 
+
 Para compilar com o CMake e o Ninja, bastará rodar na pasta raiz:
 ``` 
 cmake -B build -G Ninja
