@@ -6,48 +6,71 @@ Depois de compilado o programa, as simulações podem ser rodadas de duas formas
 
 Os arquivos de presets são configurações dadas para os problemas de N-corpos. É possível definir alguns valores, como as integrais primeiras, para gerar problemas condicionados a tais valores.
 
-Um exemplo de preset para geração aleatória pode ser encontrado no diretório "presets/condicionar" em "exemplo.txt". Este exemplo contém o formato padrão que os presets para geração devem ter, inclusive com as linhas que são comentários (pode trocar o texto, mas não as apague nem adicione novas!):
+Um exemplo de preset para geração aleatória pode ser encontrado no diretório "presets/condicionar" em "exemplo.json". Este exemplo contém os valores e chaves que o preset deve ter:
 
 ```
-modo sorteio
+{
+    "modo": "sorteio_aarseth",
+    
+    "G": 1.0,
+    "N": 500,
+    "paralelo": true,
+    "massas_iguais": true,
+    "exibir": false,
 
-! Integrais primeiras desejadas
-Etot 0.0
-Jtot 0.0,0.0,0.0
-Ptot 0.0,0.0,0.0
-Rcm  0.0,0.0,0.0
+    "sorteio": {
+        "integrais": {
+            "energia_total": -0.25,
+            "angular_total": [0.0, 0.0, 0.0],
+            "linear_total":  [0.0, 0.0, 0.0]
+        },
+        "massas": {
+            "intervalo": [1.0, 1.0],
+            "distribuicao": "uniforme"
+        },
+        "posicoes": {
+            "intervalo": [-5.0, 5.0, 0.1],
+            "distribuicao": "uniforme",
+            "regiao":       "cubo",
+            "raio":         5.0
+        },
+        "momentos": {
+            "intervalo": [-1.0, 1.0],
+            "distribuicao": "uniforme",
+            "regiao":       "cubo",
+            "raio":         1.0
+        }
+    },
 
-! Constantes
-G 1.0
+    "integracao": {
+        "metodo": "verlet",
+        "timestep": 0.001,
+        "amortecedor": 0.01,
+        "t0": 0,
+        "tf": 1000,
+        "checkpoints": 80
+    },
 
-! Quantidade de corpos
-N 10
+    "colisoes": {
+        "colidir": false,
+        "metodo": "direto",
+        "densidade": 59.68310365946074
+    },
 
-! Intervalos para geracao
-Intervalo-Massas    1000.0, 10000.0
-Intervalo-Posicoes -5000.0, 5000.0
-Intervalo-Momentos -1.0,    1.0
-
-! Sobre a integracao (verlet / rk4)
-integrador verlet
-timestep   0.001
-passos     5
-
-! Intervalo de integracao
-t0    0.0
-tf    1.0
-
-! Outras opcoes
-corretor F
-colisoes F
+    "correcao": {
+        "corrigir": false,
+        "margem_erro": 1e-4,
+        "max_num_tentativas": 1
+    }
+}
 ```
 
 Para rodar este exemplo basta utilizar
 ```shell
-./gravidade -s ./presets/condicionar/exemplo.txt
+./gravidade -s ./presets/condicionar/exemplo.json
 ```
 
-Neste caso, serão gerados valores aleatórios que serão condicionados com base no valor definido para as integrais primeiras. Uma alternativa é utilizar o modo `sorteio_henon`, onde serão aplicadas as configurações de Henón. Os detalhes podem ser encontrados em (AARSETH, 2003, pp.110-112), mas basicamente é aplicado o seguinte algoritmo:
+Neste caso, serão gerados valores aleatórios que serão condicionados com base no valor definido para as integrais primeiras. Uma alternativa é utilizar o modo `sorteio_aarseth`, onde serão aplicadas as configurações de Henón. Os detalhes podem ser encontrados em (AARSETH, 2003, pp.110-112), mas basicamente é aplicado o seguinte algoritmo:
 
 1. As posições e velocidades são sorteadas;
 2. As massas são normalizadas;
@@ -61,42 +84,59 @@ Neste caso, serão gerados valores aleatórios que serão condicionados com base
 
 Também é possível fazer simulações para valores iniciais dados. Isso é particularmente útil em simulações pequenas ou para testes de benchmarking. 
 
-Um exemplo pode ser encontrado no diretório "presets/valores_iniciais" no arquivo "lemniscata.txt". Os valores iniciais formam um problema de 3 corpos que seguem trajetória de lemniscata (oito deitado). Este arquivo está no formato padrão que deve ser seguido para o uso com outros valores iniciais. Se atente à definição de N na linha 12, pois é com este valor que o Fortran consegue capturar corretamente as massas, posições e momentos lineares dos corpos dados.
+Um exemplo pode ser encontrado no diretório "presets/valores_iniciais" no arquivo "exemplo_vi.json". Os valores iniciais formam um problema de 3 corpos que seguem trajetória de lemniscata (oito deitado). Este arquivo está no formato padrão que deve ser seguido para o uso com outros valores iniciais.
 
 ```
-! Configs
-nome "Lemniscata"
-integrador verlet
-timestep   0.001
-passos     5
-t0    0.0
-tf    1.0
-corretor F
-colisoes F
+{
+    "modo": "vi",
+    "nome": "Lemniscata",
+    
+    "G": 1.0,
+    "N": 3,
+    "paralelo": false,
+    "massas_iguais": true,
+    "exibir": false,
 
-! Valores do problema
-N 3
-G 1.0
-
-! Massas
-1.0
-1.0
-1.0
-
-! Posicoes
--0.97000436,  0.24308753, 0.0
- 0.0,         0.0,        0.0
- 0.97000436, -0.24308753, 0.0
-
-! Momentos
- 0.4662036850, 0.4323657300, 0,
--0.93240737,  -0.86473146,   0,
- 0.4662036850, 0.4323657300, 0
+    "integracao": {
+        "metodo": "ruth3",
+        "timestep": 0.001,
+        "amortecedor": 0.0,
+        "t0": 0,
+        "tf": 50,
+        "checkpoints": 10
+    },
+    
+    "colisoes": {
+        "colidir": false,
+        "metodo": "direto",
+        "densidade": 37301.93978716296
+    },
+    
+    "correcao": {
+        "corrigir": false,
+        "margem_erro": 0.001,
+        "max_num_tentativas": 1
+    },
+    
+    "valores_iniciais": {
+        "massas": [1.0, 1.0, 1.0],
+        "posicoes": [
+            [-0.97000436,  0.24308753, 0.0],
+            [0.0,         0.0,        0.0],
+            [0.97000436, -0.24308753, 0.0]
+        ],
+        "momentos": [
+            [0.4662036850, 0.4323657300, 0.0],
+            [-0.93240737,  -0.86473146,   0.0],
+            [ 0.4662036850, 0.4323657300, 0.0]
+        ]
+    }
+}
 ```
 
 Para rodar este exemplo basta utilizar:
 ```shell
-./gravidade -vi presets/valores_inciais/lemniscata.txt
+./gravidade -vi presets/valores_inciais/exemplo_vi.json
 ```
 
 ## Visualização de trajetórias
