@@ -24,3 +24,4 @@ v. 113, p. 181101, 18 out. 2014. DOI: 10.1103/PhysRevLett.113.181101. Disponíve
 * ROMA, Alexandre et al. Métodos para a solução numérica de equações diferenciais ordinárias a valores iniciais. São Paulo: Notas de aula, 2019.
 * VOLCHAN, Sérgio. Uma Introdução à Mecânica Celeste. Rio de Janeiro: Instituto Nacional de Matemática Pura e Aplicada - IMPA, 2007. 12
 * AARSETH, Sverre. Gravitational N-Body Simulations: Tools and Algorithms. Cambridge: Cambridge University Press, 2003.
+* POTALEJ, O. A. Simulação numérica do problema de N-corpos gravitacional. 2024. Trabalho de Conclusão de Curso (Graduação) – Instituto de Matemática e Estatística, Universidade de São Paulo, São Paulo, 2024. Disponível em: https://doi.org/10.11606/003256212
